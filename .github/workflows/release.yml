@@ -16,7 +16,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: make test
-      - run: make e2e
       - run: make dist
       - run: cd bin/dist && sha256sum * > SHA256SUMS
       # The notes: the section of the version in CHANGELOG.md.

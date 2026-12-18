@@ -9,6 +9,8 @@ DIST_DIR ?= bin/dist
 # make fmt and make lint run these versions, whatever is installed.
 RUFF := $(UVX) ruff@0.17.7
 MYPY := $(UVX) mypy@2.4.1
+# The Python code of this repository, which they format and check: not that of a submodule.
+PYTHON_CODE := src tests
 
 export PYTHONPATH := src
 export PYTHONDONTWRITEBYTECODE := 1
@@ -34,9 +36,9 @@ e2e: ## Generate the bindings of the Python package of tests/testdata into a wor
 	$(PYTHON) -m unittest --verbose tests/e2e.py
 
 fmt: ## Format the Python code
-	$(RUFF) format .
+	$(RUFF) format $(PYTHON_CODE)
 
 lint: ## Check the formatting (as make fmt leaves it), and run the lints of Ruff and mypy
-	$(RUFF) format --check .
-	$(RUFF) check .
+	$(RUFF) format --check $(PYTHON_CODE)
+	$(RUFF) check $(PYTHON_CODE)
 	$(MYPY)

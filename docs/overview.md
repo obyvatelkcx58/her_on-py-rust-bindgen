@@ -42,10 +42,10 @@ flowchart TD
     start["pyinterop generate [lib...]"] --> settings["read pyinterop.env, and bindgen.env<br/>and requirements.txt of each binding"]
     settings --> pyo3["check the pyo3 of the workspace:<br/>the one the generator writes code for"]
     pyo3 --> each["for each binding"]
-    each --> tmpl["crate files from templates/binding"]
-    tmpl --> bg["pyo3_bindgen: bindings.raw.rs and report.json<br/>in target/pyinterop/lib"]
+    each --> bg["pyo3_bindgen: bindings.raw.rs and report.json<br/>in target/pyinterop/lib"]
     bg --> fix["import the submodules the bindings use"]
-    fix --> rs["src/bindings.rs, with the header of the workspace"]
+    fix --> tmpl["crate files from templates/binding:<br/>src/lib.rs has py_class when the bindings have classes"]
+    tmpl --> rs["src/bindings.rs, with the header of the workspace"]
     rs --> each
 ```
 

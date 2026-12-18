@@ -56,11 +56,15 @@ The files a workspace writes itself:
 
 ```bash
 # pyinterop.env
-PYINTEROP_CRATES_DIR=crates                    # <crates dir>/<lib> is a binding
-PYINTEROP_CRATE_PREFIX=my_py_                  # ... the crate <prefix><lib>
-PYINTEROP_CRATE_DIR_PREFIX=my-py-              # optional: <crates dir>/<dir prefix><lib> is a binding instead
-PYINTEROP_HEADER=Copyright 2026 Example.       # optional: the first line, as a comment, of the generated Rust files
-PYINTEROP_PYTHON_VERSION=3.12.13               # optional: another CPython for the generator than the pinned one
+# <crates dir>/<lib> is a binding, the crate <prefix><lib>.
+PYINTEROP_CRATES_DIR=crates
+PYINTEROP_CRATE_PREFIX=my_py_
+# Optional: <crates dir>/<dir prefix><lib> is a binding instead.
+PYINTEROP_CRATE_DIR_PREFIX=my-py-
+# Optional: the first line, as a comment, of the generated Rust files. A copyright notice, for one.
+PYINTEROP_HEADER=Copyright 2026 Example.
+# Optional: another CPython for the generator than the pinned one.
+PYINTEROP_PYTHON_VERSION=3.12.13
 ```
 
 With `PYINTEROP_CRATE_DIR_PREFIX` the folder of a binding is named as its crate: `<crates dir>/<dir prefix><lib>/`,
@@ -188,8 +192,9 @@ README of [pyo3_bindgen](https://github.com/AndrejOrsula/pyo3_bindgen) has what 
 
 ## Runtime environment
 
-The bindings call an embedded Python interpreter: the one pyo3 is built for (`PYO3_PYTHON`, else `python3`), 3.11 or
-newer with a shared libpython. It need not be the CPython of the generator. The process must find:
+The bindings call an embedded Python interpreter: the one pyo3 is built for (`PYO3_PYTHON`, else `python3`), with a
+shared libpython. It need not be the CPython of the generator, but one of its minor version (3.12) or newer:
+`requirements.lock` is for those. The process must find:
 
 - the Python packages of the bindings, on `PYTHONPATH`. `pyinterop env` installs them for that Python (`PYTHON`, else
   `PYO3_PYTHON`, else `python3`) into `.python/` of the workspace, where the `[env]` of its `.cargo/config.toml` puts
