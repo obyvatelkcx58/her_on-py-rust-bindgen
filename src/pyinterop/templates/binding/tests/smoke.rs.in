@@ -1,0 +1,6 @@
+use {{CRATE}}::pyo3::{PyResult, Python};
+
+#[test]
+fn python_module_is_importable() -> PyResult<()> {
+    Python::attach(|py| py.import("{{MODULE}}").map(drop))
+}

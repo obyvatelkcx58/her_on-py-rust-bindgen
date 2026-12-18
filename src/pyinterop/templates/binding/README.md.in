@@ -1,0 +1,31 @@
+<div style="font-family: Ubuntu Sans, Consolas, Cascadia Mono, Fira Code, Lucida Console;">
+
+[[_TOC_]]
+
+# {{CRATE}}
+
+Rust bindings for the Python package [{{PACKAGE}}](https://pypi.org/project/{{PACKAGE}}/) (`{{REQUIREMENT}}`), generated
+by pyinterop with [pyo3_bindgen](https://github.com/AndrejOrsula/pyo3_bindgen).
+
+The crate is generated, never edit it by hand: `pyinterop new {{LIB}} ...` creates it, `pyinterop generate {{LIB}}`
+updates it. Only `bindgen.env` and `requirements.txt`, which `pyinterop new` writes, belong to the workspace;
+hand-written helpers, tests and examples go to `{{CRATE_DIR}}-utils`.
+
+## Usage
+
+The module tree mirrors Python: `{{MODULE}}.a.b.c` is `{{MODULE}}::a::b::c`, every call takes the `py` token.
+
+```rust
+use {{CRATE}}::{{{MODULE}}, pyo3::Python};
+
+fn main() -> {{CRATE}}::pyo3::PyResult<()> {
+    Python::attach(|py| {
+        // {{MODULE}}::<module>::<function>(py, ...)?;
+        Ok(())
+    })
+}
+```
+
+The process needs the Python packages of `requirements.txt` (see the runtime environment in the README of pyinterop).
+
+</div>

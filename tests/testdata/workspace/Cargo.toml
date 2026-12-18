@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["pyinterop"]
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+e2e_greetings = { path = "crates/greetings" }
+pyo3 = { version = "=0.30.1", features = ["auto-initialize"] }
+
+[workspace.lints]

@@ -1,0 +1,10 @@
+{
+    "recommendations": [
+        "charliermarsh.ruff",
+        "davidanson.vscode-markdownlint",
+        "ms-python.mypy-type-checker",
+        "ms-python.python",
+        "pkief.material-icon-theme",
+        "rust-lang.rust-analyzer"
+    ]
+}
